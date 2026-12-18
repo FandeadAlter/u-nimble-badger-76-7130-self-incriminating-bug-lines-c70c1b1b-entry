@@ -2,13 +2,20 @@
 
 import os
 
-LINE = "Delivery app keeps sending my dinner to my ex's house, still saved as Home"
+SUBJECT = "Delivery app keeps sending my dinner to my ex's house"
+DETAIL = "still saved as Home"
+SEPARATOR = ", "
+
+
+def build_line() -> str:
+    """Assemble the entry line from its subject and incriminating detail."""
+    return SEPARATOR.join((SUBJECT, DETAIL))
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+        f.write(build_line())
 
 
 if __name__ == "__main__":
